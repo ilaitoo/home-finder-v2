@@ -8,7 +8,16 @@ import property1 from "@/public/image/property1.jpg";
 import property2 from "@/public/image/property2.jpg";
 import property3 from "@/public/image/property3.jpg";
 
-const propertyData = [
+interface Property {
+  title: string;
+  price: string;
+  description: string;
+  location: string;
+  code: string;
+  images: string[];
+}
+
+const propertyData: Property[] = [
   {
     title: "Modern Family Home",
     price: "$850,000",
@@ -38,12 +47,14 @@ const propertyData = [
   },
 ];
 
-const FeaturedProperties = () => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(
+const FeaturedProperties: React.FC = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState<number[]>(
     Array(propertyData.length).fill(0)
   );
-  const [hearts, setHearts] = useState(Array(propertyData.length).fill(false));
-  const [activeZip, setActiveZip] = useState(
+  const [hearts, setHearts] = useState<boolean[]>(
+    Array(propertyData.length).fill(false)
+  );
+  const [activeZip, setActiveZip] = useState<boolean[]>(
     Array(propertyData.length).fill(false)
   );
 
