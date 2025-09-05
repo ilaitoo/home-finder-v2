@@ -69,9 +69,9 @@ const FeaturedProperties: React.FC = () => {
   }, []);
 
   return (
-    <section className="mx-[20px] px-6 py-10">
+    <section className="px-6 py-10">
       {/* Section Header */}
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex justify-between items-center mb-8 max-w-[1400px] mx-auto">
         <h2 className="text-5xl font-bold">Featured Properties</h2>
         <a
           href="#"
@@ -82,7 +82,7 @@ const FeaturedProperties: React.FC = () => {
       </div>
 
       {/* Properties Grid */}
-      <div className="grid mx-[30.5px] w-[1400px] md:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-3 gap-6 max-w-[1400px] mx-auto px-4 justify-items-center">
         {propertyData.map((property, i) => (
           <div
             key={i}
